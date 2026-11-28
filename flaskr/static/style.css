@@ -1,5 +1,13 @@
 :root {
   --star_img_size: 50px;
+
+  --primary-color: #299de1;
+  --secondary-color: #52c9ea;
+
+  --neutral-primary: #bcbcbc;
+  --neutral-secondary: #dcdcdc;
+
+  --border-radius-amount: 5px;
 }
 html {
   font-family: sans-serif;
@@ -10,10 +18,10 @@ body {
   margin: 0 auto;
   background: white;
 }
-title{
+title {
   grid-area: header;
 }
-input[type="radio"]{
+input[type="radio"] {
   position: absolute;
   opacity: 0;
   width: 0;
@@ -21,10 +29,24 @@ input[type="radio"]{
   margin: 0;
   pointer-events: none;
 }
+input {
+  outline-color: var(--primary-color);
+  border-radius: var(--border-radius-amount);
+
+  border: 1px solid black;
+  border-right: none;
+}
+input:focus{
+  border: 3px solid var(--primary-color);
+}
+button {
+  background-color: var(--secondary-color);
+  border-radius: var(--border-radius-amount);
+}
 
 
 
-.book_display{
+.book_display {
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -37,18 +59,24 @@ input[type="radio"]{
 
   background-color: rgb(221, 221, 221);
   border-radius: 5px;
+  border: 1px solid black;
 
   position: relative;
 }
-.book_display img{
+.book_display_cover {
   object-fit: cover;
 
   margin-top: 15px;
   height: 190px;
 
   flex-shrink: 0;
+
+  border: 2px solid var(--secondary-color);
 }
-.book_display p{
+.empty_book_display{
+  height: 10px;
+}
+.book_display p {
   font-size: 1rem;
 
   display: -webkit-box;
@@ -70,8 +98,6 @@ input[type="radio"]{
   width: 32px;
 
   padding: 0;
-
-  cursor: pointer;
 }
 .edit_btn img{
   max-height: 100%;
@@ -83,11 +109,36 @@ input[type="radio"]{
 .star_img{
   width: var(--star_img_size);
   height: var(--star_img_size);
-
-  cursor: pointer;
 }
 .bold{
   font-weight: bold;
+}
+.book_review_display{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.clickable{
+  cursor: pointer;
+}
+.comment_section{
+  background-color: var(--neutral-secondary);
+
+  border: 1px solid black;
+
+  min-height: 300px;
+  max-width: 650px;
+}
+.comment{
+  background-color: var(--neutral-primary);
+
+  border-bottom: 1px solid black;
+
+  margin: 0;
+  padding: 0;
+
+  overflow-wrap: break-word;
 }
 
 
@@ -107,20 +158,20 @@ input[type="radio"]{
 #book_lookup_form{
   display: flex;
   flex-direction: row;
-  gap: 4px;
+  gap: 0px;
 
   margin-bottom: 5px;
 }
 #book_lookup{
-  border: 1px solid black;
-
   width: 15rem;
+
+  border-radius: var(--border-radius-amount) 0 0 var(--border-radius-amount);
 }
 #description_section{
   border: 1px solid black;
   background-color: lightgrey;
   
-  border-radius: 1rem;
+  border-radius: var(--border-radius-amount);
 
   width: 50vw;
   min-height: 10rem;
@@ -145,27 +196,64 @@ input[type="radio"]{
   align-items: center;
   justify-content: center;
 }
-#book_review_display .book_review_display{
+#book_display_section .book_review_display{
   grid-area: book_review_display;
+
+  background-color: var(--neutral-secondary);
+  border-radius: var(--border-radius-amount);
 }
-#book_review_display .review_section{
+#book_display_section .review_section{
   grid-area: review_section;
 }
 #book_display_section #comment_input_area{
   width: 15rem;
+
   border: 1px solid black;
   border-radius: 1rem;
-  background-color: lightgrey;
-}
-#rating_bar{
-  display: flex;
-  justify-content: center;
+
+  background-color: var(--neutral-primary);
 }
 #book_view_img{
   width: 300px;
   height: auto;
+
+  border: 3px solid black;
 }
 #rating_star_container[open]{
   display: inline-flex;
   flex-direction: row;
+}
+#username_header{
+  color: white;
+}
+#lookup_btn{
+  border: 1px solid black;
+  border-left: none;
+
+  border-radius: 0 var(--border-radius-amount) var(--border-radius-amount) 0;
+}
+#rating_bar{
+  background-color: var(--neutral-primary);
+
+  border-radius: var(--border-radius-amount);
+  border: 1px solid black;
+
+  width: fit-content;
+
+  margin-top: 10px;
+
+  padding: 5px;
+}
+#book_view_title{
+  background-color: var(--neutral-primary);
+
+  width: 500px;
+
+  text-align: center;
+
+  border-radius: var(--border-radius-amount);
+  border: 1px solid black;
+
+  margin-top: 5px;
+  margin-bottom: 2px;
 }

@@ -36,9 +36,7 @@ def index():
             books.append(book)
 
             image_url=get_book_img(book)
-
-            if(image_url!=""):
-                image_urls.append(image_url)
+            image_urls.append(image_url)
 
     return render_template('index/index.html', books=books, image_urls=image_urls, user_id=g.user['user_id'])
 
@@ -74,7 +72,7 @@ def add_comment(volume_id, user_id, username):
         (user_id, username, volume_id, body)
     )
     db.commit()
-    return redirect(url_for('route.book_view', volume_id=volume_id))
+    return redirect(url_for('route.book_view', volume_id=volume_id, user_id=user_id))
 
 @bp.route('/book_view/<volume_id>/<user_id>/add_rating', methods=["POST"])
 def add_rating(volume_id, user_id):

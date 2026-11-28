@@ -12,7 +12,7 @@
     <h1 class="bg-black text-white">Book Manager</h1>
     <ul class="bg-black">
       {% if g.user %}
-      <li><span>{{ g.user['username'] }}</span></li>
+      <li><span id="username_header">{{ g.user['username'] }}</span></li>
       <li><a href="{{ url_for('auth.logout') }}" class="theme-subtle">Logout</a></li>
       {% else %}
       <li><a href="{{url_for('auth.register') }}">Register</a></li>

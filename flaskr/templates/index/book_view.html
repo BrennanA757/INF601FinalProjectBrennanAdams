@@ -20,16 +20,19 @@
         {% endif %}
       </div>
       <div id="book_title_img">
-        <p>Book Title: {{ book["volumeInfo"]["title"] }}</p>
-        <img src="{{image_url}}" id="book_view_img">
+        <p class="bold" id="book_view_title">Book Title: {{ book["volumeInfo"]["title"] }}</p>
+        <img src="{{ image_url }}" id="book_view_img">
       </div>
-      <section name="description_section" id="description_section">Book Description: {{ book["volumeInfo"]["description"] | safe }}</section>
+      <section name="description_section" id="description_section">Description: {{ book["volumeInfo"]["description"] | safe }}</section>
     </div>
 
     <div class="review_section">
       <div id="rating_submission_section">
         {% if not has_rated %}
           <button type="button" onclick="document.getElementById('rating_window').showModal()">Rate</button>
+        {% else %}
+          <p>Your rating: </p>
+          <!--Insert user rating here-->
         {% endif %}
 
         <dialog id="rating_window">
@@ -40,7 +43,7 @@
               {% for i in range(1, 6) %}
                 <label class="star_label">
                   <input type="radio" name="rating" class="input_radio" value="{{ i }} required">
-                  <img src="{{ url_for('static', filename='images/empty_star.png') }}" class="empty_star_img star_img" alt="{{ i }} star">
+                  <img src="{{ url_for('static', filename='images/empty_star.png') }}" class="empty_star_img star_img clickable" alt="{{ i }} star">
                 </label>
               {% endfor %}
             </div>
@@ -49,16 +52,20 @@
         </dialog>
       </div>
 
-      {% for comment in comments %}
-        <article>
+      
+      <article class="comment_section">
+        {% for comment in comments %}
+        <div class="comment">
+          <p class="bold">{{ comment['author_name'] }}</p>
           <p>{{ comment['body'] }}</p>
           <small>{{ comment['created'] }}</small>
-        </article>
+        </div>
         {% else %}
-          <p>No comments yet.</p>
+          <p class="comment_section">No comments yet.</p>
         {% endfor %}
+      </article>
 
-      <form method="post" action="{{ url_for('route.add_comment', volume_id=book['id'], user_id=g.user['customerID'], username=g.user['username']) }}">
+      <form method="post" action="{{ url_for('route.add_comment', volume_id=book['id'], user_id=g.user['user_id'], username=g.user['username']) }}">
         <label for="body">Add a comment</label>
         <textarea type="text" id="body" name="body" value="Comment Here"></textarea>
         <button type="submit">Comment</button>
