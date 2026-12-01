@@ -56,9 +56,11 @@
       <article class="comment_section">
         {% for comment in comments %}
         <div class="comment">
-          <p class="bold">{{ comment['author_name'] }}</p>
-          <p>{{ comment['body'] }}</p>
-          <small>{{ comment['created'] }}</small>
+          <div class="comment_header">
+            <p class="bold">@{{ comment['author_name'] }}</p>
+            <p id="comment_date_line">{{ comment['created'] }}</p>
+          </div>
+          <p class="comment_text">{{ comment['body'] }}</p>
         </div>
         {% else %}
           <p class="comment_section">No comments yet.</p>
@@ -66,9 +68,8 @@
       </article>
 
       <form method="post" action="{{ url_for('route.add_comment', volume_id=book['id'], user_id=g.user['user_id'], username=g.user['username']) }}">
-        <label for="body">Add a comment</label>
-        <textarea type="text" id="body" name="body" value="Comment Here"></textarea>
-        <button type="submit">Comment</button>
+        <textarea type="text" id="comment_body" name="comment_body" value="Add a comment"></textarea>
+        <button type="submit" id="comment_submit_btn">Comment</button>
       </form>
     </div>
   </section>

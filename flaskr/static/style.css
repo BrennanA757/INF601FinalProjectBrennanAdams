@@ -128,6 +128,8 @@ button {
   border: 1px solid black;
 
   min-height: 300px;
+  max-height: 500px;
+  overflow-y: auto;
   max-width: 650px;
 }
 .comment{
@@ -139,6 +141,17 @@ button {
   padding: 0;
 
   overflow-wrap: break-word;
+}
+.comment_header{
+  display: flex;
+  flex-direction: row;
+
+  gap: 1rem;
+
+  align-items: baseline;
+}
+.comment_text{
+  font-family: 'Times New Roman', Times, serif;
 }
 
 
@@ -204,6 +217,12 @@ button {
 }
 #book_display_section .review_section{
   grid-area: review_section;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
 }
 #book_display_section #comment_input_area{
   width: 15rem;
@@ -256,4 +275,17 @@ button {
 
   margin-top: 5px;
   margin-bottom: 2px;
+}
+#comment_date_line{
+  font-size: 11px;
+}
+#comment_submit_btn{
+  position: relative;
+
+  bottom: 0;
+  right: 0;
+}
+#comment_body{
+  width: 500px;
+  height: 70px;
 }
