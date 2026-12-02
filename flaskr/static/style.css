@@ -130,7 +130,7 @@ button {
   min-height: 300px;
   max-height: 500px;
   overflow-y: auto;
-  max-width: 650px;
+  width: 650px;
 }
 .comment{
   background-color: var(--neutral-primary);
@@ -288,4 +288,18 @@ button {
 #comment_body{
   width: 500px;
   height: 70px;
+}
+#user_rating_display{
+  display: flex;
+  flex-direction: row;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+}
+#your_rating_text{
+  margin-top: 15px;
+
+  font-weight: bold;
 }

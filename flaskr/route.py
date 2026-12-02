@@ -56,7 +56,8 @@ def book_view(volume_id, user_id):
     comments=get_book_comments(volume_id)
     rating=get_book_rating(volume_id)
     has_rated=get_has_user_rated(user_id, volume_id)
-    return render_template('index/book_view.html', book=book_data, image_url=image_url, comments=comments, rating=rating, has_rated=has_rated)
+    user_rating=get_user_rating(has_rated, volume_id, user_id)
+    return render_template('index/book_view.html', book=book_data, image_url=image_url, comments=comments, rating=rating, has_rated=has_rated, user_rating=user_rating)
 
 @bp.route('/book_view/<volume_id>/<user_id>/<username>/comment', methods=["POST"])
 def add_comment(volume_id, user_id, username):
@@ -77,36 +78,13 @@ def add_comment(volume_id, user_id, username):
 @bp.route('/book_view/<volume_id>/<user_id>/add_rating', methods=["POST"])
 def add_rating(volume_id, user_id):
     rating=int(request.form["rating"].split()[0])
-    print(f"Selected rating: {rating}")
-
     db=get_db()
-    db_data=db.execute(
-        'SELECT ratings FROM ratings WHERE volume_id=?',
-        (volume_id,)
-    ).fetchone()
-
-    if(db_data != None):
-        ratings_list=json.loads(db_data["ratings"])
-        ratings=[float(x) for x in ratings_list]
-
-        ratings.append(rating)
-        print(f"Appended rating to ratings: {ratings}")
-
-        db.execute(
-            'UPDATE ratings SET ratings=? WHERE volume_id=?',
-            (json.dumps(ratings), volume_id,)
-        )
-    else:
-        ratings=[rating]
-        print(f"Adding new rating to book: {ratings}")
-        db.execute(
-            'INSERT INTO ratings (ratings, volume_id) VALUES (?, ?)',
-            (json.dumps(ratings), volume_id,)
-        )
-    db.commit()
-
+    
     #Include user's id to this book's ratings list
-    add_user_rating_to_book(volume_id, user_id)
+    add_user_rating_to_book(volume_id, user_id, rating, db)
+
+    #Add this rating to this user's ratings table
+    add_user_rating_to_users_ratings(user_id, volume_id, rating, db)
 
     return redirect(url_for('route.book_view', volume_id=volume_id, user_id=user_id))
 
@@ -135,7 +113,7 @@ def get_book_comments(volume_id):
 
 def get_book_rating(volume_id):
     db=get_db()
-    query='SELECT ratings FROM ratings WHERE volume_id = ?'
+    query='SELECT ratings FROM book_ratings WHERE volume_id = ?'
     response=db.execute(query, (volume_id,)).fetchone()
     if(response == None):
         return None
@@ -147,7 +125,7 @@ def get_book_rating(volume_id):
 
 def get_has_user_rated(user_id, volume_id):
     db=get_db()
-    query="SELECT users_who_have_set_ratings FROM ratings WHERE volume_id = ?"
+    query="SELECT users_who_have_set_ratings FROM book_ratings WHERE volume_id = ?"
     response = db.execute(query, (str(volume_id),)).fetchone()
 
     if response is None or not response["users_who_have_set_ratings"]:
@@ -155,16 +133,54 @@ def get_has_user_rated(user_id, volume_id):
         return False
 
     user_list = json.loads(response["users_who_have_set_ratings"])
-    print(f"user_list: {user_list}")
     return int(user_id) in user_list
 
-def add_user_rating_to_book(volume_id, user_id):
-    db=get_db()
+def get_user_rating(has_rated, volume_id, user_id):
+    if(not has_rated): 
+        return 0
+    else:
+        db=get_db()
+        query="SELECT rating FROM ratings WHERE user_id=? AND volume_id=?"
+        response=db.execute(query, (user_id, volume_id,)).fetchone()
+        if(response is None or response["rating"] is None):
+            return 0
+        else:
+            return response["rating"]
 
+def add_user_rating_to_book(volume_id, user_id, rating, db):
+    add_rating_to_book_ratings(rating, volume_id, db)
+    add_user_id_to_users_who_have_left_ratings(user_id, volume_id, db)
+
+def add_rating_to_book_ratings(rating, volume_id, db):
+    db_data=db.execute(
+        'SELECT ratings FROM book_ratings WHERE volume_id=?',
+        (volume_id,)
+    ).fetchone()
+
+    if(db_data != None):
+        ratings_list=json.loads(db_data["ratings"])
+        ratings=[float(x) for x in ratings_list]
+
+        ratings.append(rating)
+
+        db.execute(
+            'UPDATE book_ratings SET ratings=? WHERE volume_id=?',
+            (json.dumps(ratings), volume_id,)
+        )
+    else:
+        ratings=[rating]
+        db.execute(
+            'INSERT INTO book_ratings (ratings, volume_id) VALUES (?, ?)',
+            (json.dumps(ratings), volume_id,)
+        )
+
+    db.commit()
+
+def add_user_id_to_users_who_have_left_ratings(user_id, volume_id, db):
     volume_id=str(volume_id)
     user_id=int(user_id)
 
-    query="SELECT users_who_have_set_ratings FROM ratings WHERE volume_id = ?"
+    query="SELECT users_who_have_set_ratings FROM book_ratings WHERE volume_id = ?"
     response=db.execute(query, (volume_id,)).fetchone()
 
     if response is not None:
@@ -178,15 +194,21 @@ def add_user_rating_to_book(volume_id, user_id):
 
         new_json=json.dumps(user_list)
         db.execute(
-            "UPDATE ratings SET users_who_have_set_ratings = ? WHERE volume_id = ?",
+            "UPDATE book_ratings SET users_who_have_set_ratings = ? WHERE volume_id = ?",
             (new_json, volume_id,)
         )
     else:
         #No row exists for this book yet: create a new user_id list
         new_json=json.dumps([user_id])
         db.execute(
-            "INSERT INTO ratings (users_who_have_set_ratings, volume_id) VALUES (?, ?)",
+            "INSERT INTO book_ratings (users_who_have_set_ratings, volume_id) VALUES (?, ?)",
             (new_json, volume_id,)
         )
 
     db.commit()
+
+def add_user_rating_to_users_ratings(user_id, volume_id, rating, db):
+    query="INSERT INTO ratings (user_id, volume_id, rating) VALUES (?, ?, ?) ON CONFLICT(user_id, volume_id) DO UPDATE SET rating = excluded.rating"
+    db.execute(query, (user_id, volume_id, rating,))
+    db.commit()
+
