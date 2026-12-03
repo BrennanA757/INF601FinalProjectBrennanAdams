@@ -61,11 +61,11 @@ def book_view(volume_id, user_id):
 
 @bp.route('/book_view/<volume_id>/<user_id>/<username>/comment', methods=["POST"])
 def add_comment(volume_id, user_id, username):
-    body=request.form.get('body', '').strip()
+    body=request.form.get('comment_body', '').strip()
 
     if not body:
         flash('Comment cannot be empty')
-        return redirect(url_for('route.book_view'))
+        return redirect(url_for('route.book_view', volume_id=volume_id, user_id=user_id))
 
     db=get_db()
     db.execute(
