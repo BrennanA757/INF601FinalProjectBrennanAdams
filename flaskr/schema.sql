@@ -1,6 +1,7 @@
 DROP TABLE IF EXISTS user;
 DROP TABLE IF EXISTS comments;
 DROP TABLE IF EXISTS ratings;
+DROP TABLE IF EXISTS book_ratings;
 
 CREATE TABLE user (
     user_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -15,7 +16,7 @@ CREATE TABLE comments (
     author_name CHAR NOT NULL,
     created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     body TEXT NOT NULL,
-    FOREIGN KEY (author_id) REFERENCES user (customerID)
+    FOREIGN KEY (author_id) REFERENCES user (user_id)
 );
 
 CREATE TABLE book_ratings(

@@ -23,7 +23,7 @@
         <p class="bold" id="book_view_title">Book Title: {{ book["volumeInfo"]["title"] }}</p>
         <img src="{{ image_url }}" id="book_view_img">
       </div>
-      <section name="description_section" id="description_section">Description: {{ book["volumeInfo"]["description"] | safe }}</section>
+      <section name="description_section" id="description_section">Description: {{ book_description | safe }}</section>
     </div>
 
     <div class="review_section">
@@ -42,7 +42,7 @@
                 {% endif %}
               </label>
             {% endfor %}
-          </div>
+        </div>
         {% endif %}
 
         <dialog id="rating_window">
@@ -52,8 +52,8 @@
             <div id="rating_star_container">
               {% for i in range(1, 6) %}
                 <label class="star_label">
-                  <input type="radio" name="rating" class="input_radio" value="{{ i }} required">
-                  <img src="{{ url_for('static', filename='images/empty_star.png') }}" class="empty_star_img star_img clickable" alt="{{ i }} star">
+                  <input type="radio" name="rating" class="input_radio" value="{{ i }}" required>
+                  <img src="{{ url_for('static', filename='images/empty_star.png') }}" class="empty_star_img star_img star_rating clickable" alt="{{ i }} star">
                 </label>
               {% endfor %}
             </div>
@@ -87,7 +87,7 @@
   <script>
     const star_labels=document.querySelectorAll(".star_label");
     star_labels.forEach((label, index1)=>{
-      const star=label.querySelector('.star_img');
+      const star=label.querySelector('.star_rating');
       star.addEventListener("click", ()=>{
         //Add the 'active' class to any star with an index equal to or lower than the clicked star,
         //and remove the class to any star with an index that is greater
@@ -104,7 +104,7 @@
     });
   </script>
 </html>
-{% endblock %}
 
 <a href="https://www.flaticon.com/free-icons/rating" title="rating icons">Rating icons created by pocike - Flaticon</a>
 <a href="https://www.flaticon.com/free-icons/awward" title="awward icons">Awward icons created by pocike - Flaticon</a>
+{% endblock %}
