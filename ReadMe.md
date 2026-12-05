@@ -6,11 +6,11 @@
 
 # Project Title
 
-Flask Web App
+APWP Final Project
 
 ## Description
 
-Flask Prototype for making, editing, and deleting orders of a set of items.
+A small book rating flask app where users can rate and leave comments on books retrieved from the Google Books API.
 
 ## Getting Started
 
@@ -22,7 +22,7 @@ Flask Prototype for making, editing, and deleting orders of a set of items.
 
 ### Installing
 
-- Run 'git clone https://github.com/BrennanA757/miniproject5BrennanAdams' and 'cd miniproject5BrennanAdams'
+- Run 'git clone https://github.com/BrennanA757/INF601FinalProjectBrennanAdams.git' and 'cd "Final Project"'
 
 ### Executing program
 
@@ -54,4 +54,4 @@ None
 
 ## AI Usage
 
-I used AI to help me with some of the debugging and explaining certain parts of the code, but all of this app was either created myself or copied from the flask tutorial on https://flask.palletsprojects.com/en/stable/tutorial/. Keep in mind that the only parts that were copied mostly had to do with the user login, everything else is custom or was repurposed. I did not use AI to write any code.
+I used Claude AI to help with debugging and explaining errors. The AI tool I used is called "bug-report" and lists off all of the potential bugs and edge cases inside of the project and appends them to a file called "BugReport.md" (the file can be found inside the repository). All of the bugs Claude found and I fixed, as well as what code was modified, can be found inside of BugReport.md.
