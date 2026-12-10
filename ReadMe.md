@@ -14,7 +14,7 @@ A small book rating flask app where users can rate and leave comments on books r
 
 ## Getting Started
 
-- Be sure to install all of the dependencies by running "pip install -r requirements". Then you must initialize the database by running "flask --app flaskr init-db". Then lastly, run the flask app with "flask --app flaskr run". These commands may vary slightly depending on your system.
+- Be sure to install all of the dependencies by running "pip install -r requirements" and be sure to have python and flask installed. Then you must initialize the database by running "python -m flask --app flaskr init-db". Then lastly, run the flask app with "python -m flask --app flaskr run". These commands may vary slightly depending on your system.
 
 ### Dependencies
 
